@@ -1,6 +1,6 @@
 import {useState} from "react"
 
-export default function Player({name,symbol}){
+export default function Player({name,symbol,isActive}){
     const [iname,setname]=useState(name);
     const [first,second]=useState(false);
     function usename(event){
@@ -15,7 +15,7 @@ export default function Player({name,symbol}){
         playerName=<input type="text" required value={iname} onChange={usename}/>
      }
      return(
-          <li>
+          <li className={isActive?"active":""}>
             <span className="player">
             {playerName}
             <span className="player-symbol">{symbol}</span>
